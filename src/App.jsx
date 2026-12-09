@@ -80,12 +80,14 @@ function App() {
     <div className="app">
       <h1>Game of Life</h1>
       
-      <button onClick={() => setIsRunning((r) => !r)}>
-        {isRunning ? 'Pause' : 'Play'}
-      </button>
-      <button onClick={nextGen}>Next Generation</button>
-      <button onClick={randomizeGrid}>Random</button>
-      <button onClick={clearGrid}>Clear</button>
+      <div className="controls">
+        <button onClick={() => setIsRunning((r) => !r)}>
+          {isRunning ? 'Pause' : 'Play'}
+        </button>
+        <button onClick={nextGen}>Next Generation</button>
+        <button onClick={randomizeGrid}>Random</button>
+        <button onClick={clearGrid}>Clear</button>
+      </div>
       
       <div
         className="grid"
