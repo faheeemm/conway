@@ -4,22 +4,64 @@
   align-items: center;
   font-family: sans-serif;
   padding: 2rem;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1a1a2e, #0f0f1a 70%);
+  color: #eee;
 }
 
 .grid {
   display: grid;
   gap: 1px;
-  background: #ccc;
-  border: 1px solid #ccc;
+  background: #333;
+  border: 1px solid #444;
+  box-shadow: 0 0 40px rgba(100, 150, 255, 0.15);
 }
 
 .cell {
   width: 20px;
   height: 20px;
-  background: white;
+  background: #16161f;
   cursor: pointer;
+  transition: background 0.15s ease;
 }
 
 .cell.alive {
-  background: #222;
+  background: #00e0ff;
+  box-shadow: 0 0 8px #00e0ff;
+}
+
+.cell:hover {
+  background: #2a2a3d;
+}
+
+.controls {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.controls button {
+  padding: 0.6rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #eee;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: all 0.2s ease;
+}
+
+.controls button:hover {
+  background: rgba(0, 224, 255, 0.12);
+  border-color: rgba(0, 224, 255, 0.5);
+  box-shadow: 0 0 12px rgba(0, 224, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.controls button:active {
+  transform: translateY(0px) scale(0.97);
 }
