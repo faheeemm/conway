@@ -81,7 +81,7 @@ function App() {
     const originalTitle = document.title;
   
     const handleVisibilityChange = () => {
-      document.title = document.hidden ? 'Please come back 🥺' : originalTitle;
+      document.title = document.hidden ? 'please come back :(' : originalTitle;
     };
   
     document.addEventListener('visibilitychange', handleVisibilityChange);
