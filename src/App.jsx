@@ -76,6 +76,18 @@ function App() {
     setGrid(newGrid);
   };
 
+  // CLASSY TAB BLUR TRICK
+  useEffect(() => {
+    const originalTitle = document.title;
+  
+    const handleVisibilityChange = () => {
+      document.title = document.hidden ? 'Please come back 🥺' : originalTitle;
+    };
+  
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+  }, []);
+
   return (
     <div className="app">
       <h1>Game of Life</h1>
