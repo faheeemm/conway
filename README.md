@@ -1,21 +1,56 @@
-HEAD
-# React + Vite
+# Game of Life (React)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive implementation of Conway's Game of Life built with React + Vite.
 
-Currently, two official plugins are available:
+🔗 **[Live Demo](#)** <!-- add your deployed link here -->
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What is this?
 
-## React Compiler
+Conway's Game of Life is a cellular automaton — a grid of cells that are either alive or dead, evolving each "tick" based on simple rules:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- A live cell with 2–3 live neighbors survives
+- A live cell with <2 or >3 live neighbors dies
+- A dead cell with exactly 3 live neighbors becomes alive
 
-## Expanding the ESLint configuration
+No code behind it beyond those rules — yet it produces gliders, oscillators, and some genuinely chaotic patterns.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Features
 
-# conway
-n interactive implementation of Conway's Game of Life
- 2384e54dfa33b0eb6014f121c1285e07ca375736
+- Click to toggle cells on/off
+- Play/Pause auto-simulation
+- Step forward one generation manually
+- Randomize the grid
+- Clear the grid
+
+## Tech Stack
+
+- React
+- Vite
+
+## Getting Started
+
+```bash
+git clone https://github.com/<your-username>/game-of-life-react.git
+cd game-of-life-react
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build
+npm run preview
+```
+
+## Deployment
+
+Deployed on [Vercel](https://vercel.com). Any push to `main` auto-redeploys.
+
+## How it works
+
+The grid is a 2D array (`ROWS x COLS`) of `0`s and `1`s stored in state. Each tick, every cell's live neighbor count is computed and the rules above are applied to produce the next generation — immutably, so React detects the change and re-renders.
+
+## License
+
+MIT
