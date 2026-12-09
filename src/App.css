@@ -1,0 +1,25 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: sans-serif;
+  padding: 2rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1px;
+  background: #ccc;
+  border: 1px solid #ccc;
+}
+
+.cell {
+  width: 20px;
+  height: 20px;
+  background: white;
+  cursor: pointer;
+}
+
+.cell.alive {
+  background: #222;
+}
